@@ -25,5 +25,16 @@
   <body class="bg-stone-50 text-stone-900 dark:bg-[#0B1117] dark:text-slate-100 antialiased selection:bg-emerald-600/20 selection:text-emerald-700 dark:selection:text-emerald-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if (
+        window.location.hostname.endsWith('.github.io') &&
+        !window.location.pathname.includes('/docs/') &&
+        document.querySelector('script[src="/src/main.tsx"]')
+      ) {
+        var path = window.location.pathname.replace(/\/index\.html$/i, '/');
+        var base = path.endsWith('/') ? path : path + '/';
+        window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
+      }
+    </script>
   </body>
 </html>
