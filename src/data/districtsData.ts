@@ -3,14 +3,14 @@ import { DISTRICT_AGRICULTURE_BY_ID } from './districtAgricultureData';
 import { formatBnMtCompact, formatBnPercent, toBnDigits } from '../utils/bengaliFormat';
 
 export const IMG_PATHS = {
-  dhakaPalace: '/src/assets/images/dhaka_ahsan_manzil_1794842128254.jpg',
-  dinajpurTemple: '/src/assets/images/dinajpur_kantajew_temple_1794842128775.jpg',
-  sylhetTea: '/src/assets/images/sylhet_tea_gardens_1794842129764.jpg',
-  chattogramHarbor: '/src/assets/images/chattogram_coastal_hills_1794842128923.jpg',
-  sundarbansRiver: '/src/assets/images/sundarbans_mangrove_river_1794842130459.jpg',
-  lalbaghFort: '/src/assets/images/lalbagh_fort_dhaka_1794842131272.jpg',
-  coxsBazarCoast: '/src/assets/images/coxs_bazar_coastline_1794842130981.jpg',
-  rajshahiHeritage: '/src/assets/images/rajshahi_padma_heritage_1794842130944.jpg',
+  dhakaPalace: './src/assets/images/dhaka_ahsan_manzil_1794842128254.jpg',
+  dinajpurTemple: './src/assets/images/dinajpur_kantajew_temple_1794842128775.jpg',
+  sylhetTea: './src/assets/images/sylhet_tea_gardens_1794842129764.jpg',
+  chattogramHarbor: './src/assets/images/chattogram_coastal_hills_1794842128923.jpg',
+  sundarbansRiver: './src/assets/images/sundarbans_mangrove_river_1794842130459.jpg',
+  lalbaghFort: './src/assets/images/lalbagh_fort_dhaka_1794842131272.jpg',
+  coxsBazarCoast: './src/assets/images/coxs_bazar_coastline_1794842130981.jpg',
+  rajshahiHeritage: './src/assets/images/rajshahi_padma_heritage_1794842130944.jpg',
 } as const;
 
 export const DIVISIONS: Record<DivisionId, DivisionMeta> = {
