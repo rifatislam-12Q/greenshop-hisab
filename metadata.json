@@ -1,0 +1,6 @@
+{
+  "name": "Bengal Atlas — 3D Bangladesh District Explorer",
+  "description": "Interactive 3D map of all 64 districts of Bangladesh with smooth camera focus, district heritage profiles, photo galleries, video showcases, and civic notices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
