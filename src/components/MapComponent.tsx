@@ -132,7 +132,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -417,7 +417,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
     let renderBusy = false;
     let renderDirty = false;
     let isDisposed = false;
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
 
     function afterDraw(cb: () => void) {
       const gl = renderer.getContext() as WebGL2RenderingContext;
@@ -444,7 +444,8 @@ export const MapComponent: React.FC<MapComponentProps> = ({
       if (isDisposed) return;
       renderDirty = false;
 
-      const dt = Math.min(clock.getDelta(), 0.05);
+      timer.update();
+      const dt = Math.min(timer.getDelta(), 0.05);
       const isDark = themeRef.current === 'dark';
       const selectedId = selectedIdRef.current;
       const activeDiv = activeDivisionRef.current;
@@ -570,7 +571,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
         return;
       }
       renderBusy = true;
-      clock.getDelta();
+      timer.update();
       frameId = requestAnimationFrame(stepAndRender);
     }
 
@@ -774,6 +775,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
 
     return () => {
       isDisposed = true;
+      timer.dispose();
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver.disconnect();
